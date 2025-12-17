@@ -1,0 +1,138 @@
+openapi: 3.0.3
+info:
+  title: Signer Config Service
+  version: '1.0'
+  description: Service for generating Idemix signer configurations
+servers:
+  - url: http://localhost:9700/
+    description: signer-config service
+
+paths:
+  /signer-config:
+    post:
+      tags:
+        - operations
+      summary: Generate signer configuration for a new user account
+      operationId: generateSignerConfig
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - userId
+              properties:
+                userId:
+                  type: string
+                  description: Unique identifier for the new user
+                  example: 'alice'
+      responses:
+        '201':
+          description: Signer configuration generated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - payload
+                properties:
+                  message:
+                    type: string
+                    example: 'idemix signer config generated'
+                  payload:
+                    type: object
+                    description: Idemix signer configuration
+                    properties:
+                      Cred:
+                        type: string
+                        description: Idemix credential configuration
+                      Sk:
+                        type: string
+                        description: Idemix secret key (base64 encoded)
+                      enrollment_id:
+                        type: string
+                        description: Enrollment ID for the user
+                      credential_revocation_information:
+                        type: string
+                        description: Idemix credential revocation information (base64 encoded)
+                      curveID:
+                        type: string
+                        description: Curve ID for the user
+                      revocation_handle:
+                        type: string
+                        description: Revocation handle for the user
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+
+  # Operations
+  /healthz:
+    get:
+      tags:
+        - operations
+      operationId: healthz
+      summary: Returns 200 if the service is healthy
+      responses:
+        '200':
+          $ref: '#/components/responses/HealthSuccess'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+  /readyz:
+    get:
+      tags:
+        - operations
+      operationId: readyz
+      summary: Returns 200 if the service is ready to accept calls
+      responses:
+        '200':
+          $ref: '#/components/responses/HealthSuccess'
+        '503':
+          $ref: '#/components/responses/ErrorResponse'
+
+components:
+  responses:
+    HealthSuccess:
+      description: Success response
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - message
+            properties:
+              message:
+                type: string
+                description: ok
+            example:
+              message: ok
+
+    ErrorResponse:
+      description: Error response
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+  schemas:
+    Error:
+      required:
+        - message
+        - payload
+      type: object
+      properties:
+        message:
+          description: High level error message
+          type: string
+        payload:
+          description: Details about the error
+          type: string
+      example:
+        message: error message
+        payload: ''
+tags:
+  - name: signer-config
+    description: Service for generating Idemix signer configurations
+  - name: operations
+    description: Service health and readiness
+security: []

@@ -1,4 +1,11 @@
-conf/
 out/
 .DS_Store
+# 1️⃣ 忽略 conf 下所有内容
+conf/**
+
+# 2️⃣ 允许进入 conf 及其子目录（非常关键）
+!conf/
+!conf/**/
+
+# 3️⃣ 只放行任意层级的 core.yaml
 !conf/**/core.yaml

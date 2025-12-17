@@ -35,7 +35,7 @@ func (p *SDK) Install() error {
 		return err
 	}
 	logger.Debugf("Installing FabricX token SDK")
-	p.Container().Provide(ledger.NewEventBasedProvider, dig.As(new(fabricxledger.Provider)))
+	p.Container().Decorate(ledger.NewEventBasedProvider)
 
 	return err
 }

@@ -1,2 +1,4 @@
 conf/
 out/
+.DS_Store
+!conf/**/core.yaml

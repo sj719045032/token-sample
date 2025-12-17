@@ -77,21 +77,6 @@ services:
     ports:
       - 9600:9000/tcp
 
-  signer-config:
-    <<: *service-template
-    hostname: signer-config.example.com
-    build:
-      context: .
-      dockerfile: signer-config/Dockerfile
-      args:
-        PLATFORM: "${PLATFORM:-fabricx}"
-    volumes:
-      - ./${CONF_ROOT:-conf}:/conf
-    expose:
-      - 9701:9001
-    ports:
-      - 9700:9000/tcp
-
   swagger-ui:
     <<: *service-template
     image: swaggerapi/swagger-ui

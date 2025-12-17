@@ -197,67 +197,6 @@ paths:
         default:
           $ref: '#/components/responses/ErrorResponse'
 
-  # Signer Config Service
-  /signer-config:
-    servers:
-      - url: http://localhost:9700/
-        description: signer-config service
-    post:
-      tags:
-        - signer-config
-      summary: Generate signer configuration for a new user account
-      operationId: generateSignerConfig
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required:
-                - userId
-              properties:
-                userId:
-                  type: string
-                  description: Unique identifier for the new user
-                  example: 'alice'
-      responses:
-        '201':
-          description: Signer configuration generated successfully
-          content:
-            application/json:
-              schema:
-                type: object
-                required:
-                  - message
-                  - payload
-                properties:
-                  message:
-                    type: string
-                    example: 'idemix signer config generated'
-                  payload:
-                    type: object
-                    description: Idemix signer configuration
-                    properties:
-                      Cred:
-                        type: string
-                        description: Idemix credential configuration
-                      Sk:
-                        type: string
-                        description: Idemix secret key (base64 encoded)
-                      enrollment_id:
-                        type: string
-                        description: Enrollment ID for the user
-                      credential_revocation_information:
-                        type: string
-                        description: Idemix credential revocation information (base64 encoded)
-                      curveID:
-                        type: string
-                        description: Curve ID for the user
-                      revocation_handle:
-                        type: string
-                        description: Revocation handle for the user
-        default:
-          $ref: '#/components/responses/ErrorResponse'
 
   /owner/accounts/{id}:
     servers:
